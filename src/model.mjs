@@ -1,4 +1,6 @@
-// One question to a model, one JSON object back. Plain fetch, so the only address mail goes to stands here.
+// One question to a model, one JSON object back. Plain fetch, or the reader's own Claude Code; the only address mail goes to stands here.
+import { claude as program } from './claude.mjs';
+
 const DEFAULT = { anthropic: 'claude-sonnet-5-6', openai: 'gpt-6.2-sol', openrouter: 'anthropic/claude-sonnet-5.6', second: 'openai/gpt-6.2-sol' }; // row: replay
 const PROVIDERS = {
   anthropic: { url: 'https://api.anthropic.com/v1', key: 'ANTHROPIC_API_KEY' },
@@ -6,7 +8,9 @@ const PROVIDERS = {
   gemini: { url: 'https://generativelanguage.googleapis.com/v1beta/openai', key: 'GEMINI_API_KEY', maker: 'google' },
   openrouter: { url: 'https://openrouter.ai/api/v1', key: 'OPENROUTER_API_KEY' },
   local: { url: 'http://localhost:11434/v1' },
+  'claude-code': { url: 'https://api.anthropic.com/v1', maker: 'anthropic', program: true },
 };
+export const CLAUDE_CODE = `claude-code:${DEFAULT.anthropic}`;
 export const KEYS = Object.values(PROVIDERS).map((p) => p.key).filter(Boolean);
 const LIMIT = 4000, TURNS = 8, QUIET = 600_000, wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
 
@@ -51,7 +55,7 @@ export function model(spec, { env = process.env, url, pause = wait } = {}) {
   if (p.key && !env[p.key]) throw new Error(`${spec} needs ${p.key} in the environment.`);
   const base = provider === 'local' && url ? url.replace(/\/$/, '') : p.url;
   const used = { calls: 0, in: 0, out: 0 };
-  const claude = provider === 'anthropic';
+  const claude = provider === 'anthropic', signed = p.program && program(name, used, { env });
   const headers = { 'content-type': 'application/json', ...(claude ? { 'x-api-key': env[p.key], 'anthropic-version': '2023-06-01' } : p.key && { authorization: `Bearer ${env[p.key]}` }), ...(provider === 'openrouter' && { 'x-session-id': 'reply-replay.trial:-' }) };
   const request = (system, user) => JSON.stringify(claude
     ? { model: name, max_tokens: LIMIT, system, messages: [{ role: 'user', content: user }] }
@@ -63,6 +67,7 @@ export function model(spec, { env = process.env, url, pause = wait } = {}) {
   const stop = (message) => Object.assign(new Error(message), { stop: true });
 
   async function send(system, user) {
+    if (signed) return signed(system, user);
     for (let failed = 0; ;) {
       let r, trouble, said = '';
       await turn();
@@ -96,7 +101,7 @@ export function model(spec, { env = process.env, url, pause = wait } = {}) {
     }
   }
   return {
-    spec, name, maker, used, local: provider === 'local', host: new URL(base).host, here: /^(localhost|127(\.\d+){3}|\[::1\])$/.test(new URL(base).hostname),
+    spec, name, maker, used, local: provider === 'local', signed: !!signed, host: new URL(base).host, here: /^(localhost|127(\.\d+){3}|\[::1\])$/.test(new URL(base).hostname),
     /** The answer as an object, or null when it cannot be read twice or the host turns this mail down. */
     async ask(system, user, keys) {
       for (let turn = 0; turn < 2; turn++) try { return json(await send(system, user), keys); } catch (e) { if (e.stop) throw e; if (e.skip) return null; }

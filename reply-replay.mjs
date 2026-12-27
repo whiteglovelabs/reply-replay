@@ -4,7 +4,8 @@ import { join, resolve } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { parseArgs } from 'node:util';
 import { drafts, png, svg, text } from './src/card.mjs';
-import { KEYS, defaults, model, ready } from './src/model.mjs';
+import { installed } from './src/claude.mjs';
+import { CLAUDE_CODE, KEYS, defaults, model, ready } from './src/model.mjs';
 import { answered, me, pick } from './src/pairs.mjs';
 import { gmail, once, open } from './src/read.mjs';
 import { run } from './src/run.mjs';
@@ -16,18 +17,19 @@ answered, hides your reply, has a model write one, and judges it against yours.
 
   <mail export>   .mbox (Google Takeout, Thunderbird, Apple Mail), .pst (Outlook), or a folder of .eml
   --gmail <you>   read Gmail instead, with GMAIL_APP_PASSWORD
-  --model <m>     provider:model, one of anthropic, openai, gemini, openrouter, local
+  --model <m>     provider:model, one of anthropic, openai, gemini, openrouter, local, claude-code
   --judge <m>     the same; twice for two judges
   --url <u>       where the local model answers (http://localhost:11434/v1)
   --me <a,b>      your addresses, when the guess is wrong
   --skip <a,b>    leave out conversations with these addresses, domains or words
   --n <30>        how many mails
-  --tries <5>     how often each mail is tried; the card holds the mean (1 with a local model)
+  --tries <5>     how often each mail is tried; the card holds the mean (1 with a local model or Claude Code)
   --seed <1>      another number takes other mails
   --out <dir>     where the card goes (reply-replay-out)
   --yes           do not wait for Enter
 
-Keys are read from ${KEYS.join(', ')}.`;
+Keys are read from ${KEYS.join(', ')}.
+With no key, your own Claude Code answers (${CLAUDE_CODE}), within the limits of your plan.`;
 
 const list = (s) => (s ?? '').toLowerCase().split(',').map((x) => x.trim()).filter(Boolean);
 const tty = process.stderr.isTTY;
@@ -40,9 +42,9 @@ async function main() {
     n: { type: 'string', default: '30' }, seed: { type: 'string', default: '1' }, tries: { type: 'string' }, out: { type: 'string', default: 'reply-replay-out' }, yes: { type: 'boolean' }, help: { type: 'boolean' },
   } });
   if (o.help || (!positionals.length && !o.gmail)) return say(HELP);
-  const n = Number(o.n), chosen = defaults(process.env, o.model);
+  const n = Number(o.n), first = defaults(process.env, o.model), chosen = !first.model && await installed() ? defaults(process.env, CLAUDE_CODE) : first;
   if (!Number.isInteger(n) || n < 10) throw new Error('--n is a number from 10.');
-  if (!chosen.model) throw new Error(`No model to ask. Set one of ${KEYS.join(', ')}, or give --model local:<name>. With a Gemini key, name the model: --model gemini:<name>.`);
+  if (!chosen.model) throw new Error(`No model to ask. Install Claude Code and sign in, set one of ${KEYS.join(', ')}, or give --model local:<name>. With a Gemini key, name the model: --model gemini:<name>.`);
   if (o.tries && !/^[1-9]$/.test(o.tries)) throw new Error('--tries is a number from 1 to 9.');
   if (o.judge?.length > 2) throw new Error('Two judges at most.');
   const made = new Map(), get = (spec) => made.get(spec) ?? made.set(spec, model(spec, { url: o.url })).get(spec);
@@ -60,8 +62,8 @@ async function main() {
   if (cases.length < 10) throw new Error('That is under 10, too few to count. Give an export that holds both Sent and Inbox.');
 
   const hosts = [...new Set([drafter, ...named].map((m) => m.host))], local = [drafter, ...named].every((m) => m.here);
-  say(local ? 'The model runs on this computer: nothing leaves it.' : `The text of these ${cases.length} conversations goes to ${hosts.join(' and ')}, with your key, and nowhere else.`);
-  const tries = Number(o.tries ?? (drafter.local ? 1 : 5));
+  say(local ? 'The model runs on this computer: nothing leaves it.' : `The text of these ${cases.length} conversations goes to ${hosts.join(' and ')}, with your ${[...new Set([drafter, ...named].map((m) => (m.signed ? 'Claude Code sign-in' : 'key')))].join(' and ')}, and nowhere else.`);
+  const tries = Number(o.tries ?? (drafter.local || drafter.signed ? 1 : 5));
   say(`Drafts by ${drafter.name}, judged by ${named.map((j) => j.name).join(' and ')}. ${tries === 1 ? 'One try' : `${tries} tries`} a mail. The card holds counts only.`);
   const out = resolve(o.out);
   try { mkdirSync(out, { recursive: true }); accessSync(out, constants.W_OK); } catch { throw new Error(`Nothing was sent. ${out} is not a folder that can be written; give another --out.`); }
