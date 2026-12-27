@@ -1,0 +1,27 @@
+{
+  "name": "reply-replay",
+  "version": "0.1.0",
+  "description": "How many AI drafts of your own mail were fit to send? Replay 30 mails you already answered through any model.",
+  "type": "module",
+  "bin": {
+    "reply-replay": "reply-replay.mjs"
+  },
+  "files": [
+    "reply-replay.mjs",
+    "src"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "repository": "github:whiteglovelabs/reply-replay",
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "htmlparser2": "^12.0.0",
+    "imapflow": "^2.15.2",
+    "postal-mime": "^4.3.1"
+  }
+}
