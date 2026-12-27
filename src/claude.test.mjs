@@ -35,10 +35,10 @@ test('mail reaches Claude Code by stdin, whole; it gets no tools, no settings an
 
 test('a plan at its limit and a missing sign-in end the run in one sentence, without its words', async () => {
   const ask = (answer) => claude('sonnet', used(), stand(answer))('s', 'u');
-  await assert.rejects(ask({ is_error: true, result: "You've hit your limit SECRET" }), (e) => e.stop && /reached its limit/.test(e.message) && !/SECRET/.test(e.message));
+  await assert.rejects(ask({ is_error: true, result: "You've hit your limit SECRET" }), (/** @type {any} */ e) => e.stop && /reached its limit/.test(e.message) && !/SECRET/.test(e.message));
   await assert.rejects(ask({ is_error: true, api_error_status: 429, result: '' }), /reached its limit/);
   await assert.rejects(ask({ is_error: true, result: 'Not logged in · Please run /login' }), /not signed in/);
-  await assert.rejects(ask({ is_error: true, result: 'SECRET' }), (e) => e.stop && /no answer/.test(e.message) && !/SECRET/.test(e.message));
+  await assert.rejects(ask({ is_error: true, result: 'SECRET' }), (/** @type {any} */ e) => e.stop && /no answer/.test(e.message) && !/SECRET/.test(e.message));
 });
 
 test('one lost answer after a good one leaves that mail out and goes on', async () => {

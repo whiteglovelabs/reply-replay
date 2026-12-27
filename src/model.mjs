@@ -82,7 +82,7 @@ export function model(spec, { env = process.env, url, pause = wait } = {}) {
         used.calls++; used.in += u.input_tokens ?? u.prompt_tokens ?? 0; used.out += u.output_tokens ?? u.completion_tokens ?? 0;
         return (claude ? a.content?.filter((c) => c.type === 'text').map((c) => c.text).join('') : a.choices?.[0]?.message?.content) ?? '';
       }
-      let why = '', kind = ''; try { const e = JSON.parse(said).error; why = String(e?.message ?? '').split(/\n|(?<=\.) /)[0].slice(0, 200).replace(/\.$/, ''); kind = `${e?.code} ${e?.type}`; } catch {} // never the raw answer: it can repeat the mail
+      let why = '', kind = ''; try { const e = JSON.parse(said).error; why = String(e?.message ?? '').split(/\n|(?<=\.) /)[0].slice(0, 200).replace(/\.$/, ''); kind = `${e?.code} ${e?.type}`; } catch { /* no reason given */ } // never the raw answer: it can repeat the mail
       if (r?.status === 401) throw stop(`${p.key ?? 'The server'} was refused.`);
       if (r?.status === 402 || (r && r.status < 500 && (/insufficient_quota|billing/.test(kind) || /^Your credit balance/.test(why)))) throw stop('The account has no credit left.');
       if (r && r.status !== 429 && r.status < 500) {
