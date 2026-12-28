@@ -13,3 +13,5 @@ jobs:
         with: { persist-credentials: false }
       - run: npm ci
       - run: npm test
+      # Many people's npm refuses a release younger than a week: npx must work for them too.
+      - run: npm install --dry-run --no-package-lock --before="$(date -u -d '7 days ago' +%FT%TZ)"
