@@ -12,7 +12,7 @@ It takes 30 mails you already answered, hides your reply, has a model write one,
 
 ![Of 30 mails, 3 AI drafts were fit to send from the mail alone, and 13 after one short question](card.png)
 
-That card is a mailbox of the public [Enron archive](https://www.cs.cmu.edu/~enron/). Another one gave 4 and 7 of 30.
+That card is a mailbox of the public [Enron archive](https://www.cs.cmu.edu/~enron/).
 
 ## Run it
 
@@ -38,7 +38,15 @@ Useful options (`--help` has them all):
 
 ## Show your card
 
-We have cards from our own mail and from Enron. [Add yours](https://github.com/whiteglovelabs/reply-replay/issues/new?template=card.yml): it holds counts and no word of your mail. [See the others](https://github.com/whiteglovelabs/reply-replay/issues?q=label%3Acard).
+Fit to send, of 30 mails each, drafted by Claude Sonnet 5.6:
+
+| Mailbox | From the mail alone | After one question |
+|---|---|---|
+| Enron, the card above | 3 | 13 |
+| Enron, another person | 4 | 7 |
+| Our own mail, two runs | 5 and 5 | 8 and 9 |
+
+[Add yours](https://github.com/whiteglovelabs/reply-replay/issues/new?template=card.yml): a card holds counts and no word of your mail. [See what others got](https://github.com/whiteglovelabs/reply-replay/issues?q=label%3Acard).
 
 ## Where your mail goes
 
