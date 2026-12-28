@@ -49,6 +49,8 @@ test('the whole command: counts, no leak, no mail on the card', async (t) => {
   assert.equal(r.code, 0, r.err);
   assert.match(r.out, /You are ana@example\.com/);
   assert.match(r.out, /nothing leaves it/);
+  const form = r.out.match(/issues\/new\?template=(\S+)/)?.[1];
+  assert.match(readFileSync(new URL(`../.github/ISSUE_TEMPLATE/${form}`, import.meta.url), 'utf8'), /labels: \[card\]/, 'the end of a run leads to a form that is there');
   const counts = JSON.parse(readFileSync(join(out, 'counts.json'), 'utf8'));
   assert.deepEqual([counts.n, counts.blind, counts.asked, counts.questions, counts.settled, counts.tries, counts.unread], [12, 0, 3, 6, 3, 2, 0]);
   for (const s of seen) if (s.system === DRAFT || s.system === QUESTION) assert.doesNotMatch(s.user, /secret/, 'a draft saw the real reply');

@@ -3,7 +3,7 @@ import { accessSync, constants, mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { parseArgs } from 'node:util';
-import { drafts, png, svg, text } from './src/card.mjs';
+import { SHOW, drafts, png, svg, text } from './src/card.mjs';
 import { installed } from './src/claude.mjs';
 import { CLAUDE_CODE, KEYS, defaults, model, ready } from './src/model.mjs';
 import { answered, me, pick } from './src/pairs.mjs';
@@ -86,7 +86,7 @@ async function main() {
   say(`\n${text(counts, meta)}`);
   if (counts.unread) say(`${counts.unread} mails are not counted: a model's answer could not be read.`);
   for (const [name, u] of Object.entries(counts.tokens)) say(`${name}: ${u.calls} calls, ${u.in} tokens in, ${u.out} out`);
-  say(`${counts.seconds} seconds\n\nTo show: ${join(out, shown)}\nFor you alone, every draft beside your reply: ${join(out, 'drafts.html')}`);
+  say(`${counts.seconds} seconds\n\nTo show: ${join(out, shown)}\nCompare it with other people's: ${SHOW}\nFor you alone, every draft beside your reply: ${join(out, 'drafts.html')}`);
 }
 
 main().catch((e) => { tell(''); console.error(e.code?.startsWith?.('ERR_PARSE_ARGS') ? `${e.message.split('. ')[0]}. See --help.` : e.message); process.exitCode = 1; });

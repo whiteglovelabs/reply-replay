@@ -3,6 +3,7 @@ import { SHORT } from './run.mjs';
 
 const WHY = { decision: 'a decision only I could make', fact: 'a fact it did not have', more: 'something I added myself', tone: 'the tone', length: 'the length' };
 const HOME = 'github.com/whiteglovelabs/reply-replay';
+export const SHOW = `https://${HOME}/issues/new?template=card.yml`;
 const missing = (c) => Object.entries(c.causes).filter(([k]) => WHY[k]).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${WHY[k]} ${n}`);
 const by = (c, meta) => `Drafts: ${meta.model}. ${meta.judges.length > 1 ? 'Both judges had to agree' : 'Judge'}: ${meta.judges.join(', ')}. ${c.tries > 1 ? `Mean of ${c.tries} tries. ` : ''}${meta.when}.`;
 const parts = (c) => [[`replies up to ${SHORT} words`, c.short], ['longer replies', c.long]].filter(([, p]) => p.n);

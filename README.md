@@ -36,6 +36,10 @@ Useful options (`--help` has them all):
 - `--skip bank.com,"project x"` leaves out conversations with these people, domains or words in the subject.
 - `--judge` picks the judge. Give it twice for two; both must then agree.
 
+## Show your card
+
+We have cards from our own mail and from Enron. [Add yours](https://github.com/whiteglovelabs/reply-replay/issues/new?template=card.yml): it holds counts and no word of your mail. [See the others](https://github.com/whiteglovelabs/reply-replay/issues?q=label%3Acard).
+
 ## Where your mail goes
 
 The text of the chosen conversations goes to the model you picked, with your key or your Claude Code sign-in, and nowhere else. The program names that address and waits for Enter before it sends anything. It has no server and counts no users.
@@ -56,4 +60,4 @@ The question is answered from your real reply, so the second number is what a we
 
 ## Who made this
 
-[White Glove Labs](https://www.whiteglovelabs.ai/insights/ai-email-assistant-real-mail?utm_source=github&utm_medium=repository&utm_campaign=connect-125) in Ottawa. We build Connect, which works on your mail from your own Claude or ChatGPT. The 200 mails at the top were our own test, judged by Claude and Codex; this tool is that test made for anyone. MIT licence.
+[White Glove Labs](https://www.whiteglovelabs.ai/insights/ai-email-assistant-real-mail?utm_source=github&utm_medium=repository&utm_campaign=connect-125) in Ottawa. We build Connect: it runs the rules you write in Claude or ChatGPT when mail arrives in Gmail or Outlook. It is by invitation: [write to us](mailto:info@whiteglovelabs.ai?subject=Connect%20invitation%20%28reply-replay%29) to be invited. The 200 mails at the top were our own test, judged by Claude and Codex; this tool is that test made for anyone. MIT licence.

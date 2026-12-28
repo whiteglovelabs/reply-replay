@@ -1,0 +1,195 @@
+
+> reply-replay@0.2.0 test
+> node --test
+
+TAP version 13
+# Subtest: mail reaches Claude Code by stdin, whole; it gets no tools, no settings and no key
+ok 1 - mail reaches Claude Code by stdin, whole; it gets no tools, no settings and no key
+  ---
+  duration_ms: 179.5118
+  type: 'test'
+  ...
+# Subtest: a plan at its limit and a missing sign-in end the run in one sentence, without its words
+ok 2 - a plan at its limit and a missing sign-in end the run in one sentence, without its words
+  ---
+  duration_ms: 640.1082
+  type: 'test'
+  ...
+# Subtest: one lost answer after a good one leaves that mail out and goes on
+ok 3 - one lost answer after a good one leaves that mail out and goes on
+  ---
+  duration_ms: 138.5795
+  type: 'test'
+  ...
+# Subtest: a model name cannot carry a command
+ok 4 - a model name cannot carry a command
+  ---
+  duration_ms: 1.3163
+  type: 'test'
+  ...
+# Subtest: a program that is not there is seen, and Claude Code judges alone unless a key brings another maker
+ok 5 - a program that is not there is seen, and Claude Code judges alone unless a key brings another maker
+  ---
+  duration_ms: 58.693
+  type: 'test'
+  ...
+# Subtest: an mbox: odd names, folds, >From, CRLF, a duplicate, a body line that begins with From
+ok 6 - an mbox: odd names, folds, >From, CRLF, a duplicate, a body line that begins with From
+  ---
+  duration_ms: 52.4708
+  type: 'test'
+  ...
+# Subtest: a big mbox is read across its chunks
+ok 7 - a big mbox is read across its chunks
+  ---
+  duration_ms: 91.8223
+  type: 'test'
+  ...
+# Subtest: an Apple Mail folder, and a folder of single mails
+ok 8 - an Apple Mail folder, and a folder of single mails
+  ---
+  duration_ms: 18.8539
+  type: 'test'
+  ...
+# Subtest: one reply a conversation, the same ones whatever the order of the file
+ok 9 - one reply a conversation, the same ones whatever the order of the file
+  ---
+  duration_ms: 236.2538
+  type: 'test'
+  ...
+# Subtest: a newsletter gives no pair
+ok 10 - a newsletter gives no pair
+  ---
+  duration_ms: 17.7276
+  type: 'test'
+  ...
+# Subtest: an old archive without thread headers is paired by subject, person and time
+ok 11 - an old archive without thread headers is paired by subject, person and time
+  ---
+  duration_ms: 21.5287
+  type: 'test'
+  ...
+# Subtest: of a Gmail message only its text parts are fetched
+ok 12 - of a Gmail message only its text parts are fetched
+  ---
+  duration_ms: 1.3197
+  type: 'test'
+  ...
+# Subtest: the whole command: counts, no leak, no mail on the card
+ok 13 - the whole command: counts, no leak, no mail on the card
+  ---
+  duration_ms: 1816.9855
+  type: 'test'
+  ...
+# Subtest: without --yes and without a keyboard nothing is sent
+ok 14 - without --yes and without a keyboard nothing is sent
+  ---
+  duration_ms: 299.1755
+  type: 'test'
+  ...
+# Subtest: a conversation with a skipped address is left out
+ok 15 - a conversation with a skipped address is left out
+  ---
+  duration_ms: 246.7568
+  type: 'test'
+  ...
+# Subtest: a refused key ends the run with one sentence
+ok 16 - a refused key ends the run with one sentence
+  ---
+  duration_ms: 365.1301
+  type: 'test'
+  ...
+# Subtest: a busy server is asked again
+ok 17 - a busy server is asked again
+  ---
+  duration_ms: 4053.4583
+  type: 'test'
+  ...
+# Subtest: the second judge is of another maker when a key allows it
+ok 18 - the second judge is of another maker when a key allows it
+  ---
+  duration_ms: 1.3272
+  type: 'test'
+  ...
+# Subtest: a second judge the key does not open is left out, unless it was asked for
+ok 19 - a second judge the key does not open is left out, unless it was asked for
+  ---
+  duration_ms: 1.6374
+  type: 'test'
+  ...
+# Subtest: one mail the host turns down is left out; an empty account ends the run; the terminal shows no mail
+ok 20 - one mail the host turns down is left out; an empty account ends the run; the terminal shows no mail
+  ---
+  duration_ms: 55.3501
+  type: 'test'
+  ...
+# Subtest: a host that gives 20 answers a window loses no call of 200
+ok 21 - a host that gives 20 answers a window loses no call of 200
+  ---
+  duration_ms: 3454.079
+  type: 'test'
+  ...
+# Subtest: a folder that cannot be made stops the run before anything is sent
+ok 22 - a folder that cannot be made stops the run before anything is sent
+  ---
+  duration_ms: 250.5931
+  type: 'test'
+  ...
+# Subtest: a person is skipped by name
+ok 23 - a person is skipped by name
+  ---
+  duration_ms: 210.2425
+  type: 'test'
+  ...
+# Subtest: HTML only, from Gmail: the quote goes, the answer stays
+ok 24 - HTML only, from Gmail: the quote goes, the answer stays
+  ---
+  duration_ms: 6.2213
+  type: 'test'
+  ...
+# Subtest: an answer below the quote stays
+ok 25 - an answer below the quote stays
+  ---
+  duration_ms: 1.2581
+  type: 'test'
+  ...
+# Subtest: Outlook HTML ends at its line and its header block
+ok 26 - Outlook HTML ends at its line and its header block
+  ---
+  duration_ms: 1.1283
+  type: 'test'
+  ...
+# Subtest: a wrapped attribution goes, in English and in French
+ok 27 - a wrapped attribution goes, in English and in French
+  ---
+  duration_ms: 0.2682
+  type: 'test'
+  ...
+# Subtest: Lotus Notes: name, date and To end the mail
+ok 28 - Lotus Notes: name, date and To end the mail
+  ---
+  duration_ms: 0.4229
+  type: 'test'
+  ...
+# Subtest: signatures go; a mail that quotes nothing stays whole
+ok 29 - signatures go; a mail that quotes nothing stays whole
+  ---
+  duration_ms: 0.7805
+  type: 'test'
+  ...
+# Subtest: Spanish, Portuguese and French quotes go, and a signature Outlook marks
+ok 30 - Spanish, Portuguese and French quotes go, and a signature Outlook marks
+  ---
+  duration_ms: 0.3997
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10981.0533
+test exit 0

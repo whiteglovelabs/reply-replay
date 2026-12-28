@@ -1,0 +1,28 @@
+name: Show your card
+description: What did your own mail give? Counts only, no mail.
+title: "Card: "
+labels: [card]
+body:
+  - type: textarea
+    id: card
+    attributes:
+      label: Your card
+      description: Paste card.txt from reply-replay-out, or drop card.png here. Both hold counts and no word of your mail. Keep drafts.html to yourself.
+    validations:
+      required: true
+  - type: input
+    id: mail
+    attributes:
+      label: What kind of mail is it?
+      placeholder: "for example: sales, a small law office, my own"
+  - type: textarea
+    id: judge
+    attributes:
+      label: Did you agree with the judge?
+      description: In your own words, with nothing copied from your mail.
+  - type: checkboxes
+    id: connect
+    attributes:
+      label: Connect
+      options:
+        - label: Invite me to Connect. It runs rules I write in Claude or ChatGPT when mail arrives in Gmail or Outlook. (By invitation; we answer here.)
